@@ -42,6 +42,12 @@ Fallback with ffmpeg only: `ffmpeg -i in.mp4 -vf "minterpolate=fps=30:mi_mode=mc
 Text overlays: the static ffmpeg 7 has no drawtext; use /usr/bin/ffmpeg for drawtext.
 Free BGM: lemo-opuscar's core/audio/sampler.py plays CC0 instruments (vsco2ce, vcsl, karoryfer); write events (t, inst, pitch, dur, vel, pan), `S.render(ev, dur)`, then loudnorm to -14 LUFS. `S.credits(names)` writes the credit lines; piano and drum_kit are CC BY (credit required).
 Before delivering, look at frames: `ffmpeg -i out.mp4 -vf "fps=2,scale=200:-1,tile=8x1" -frames:v 1 strip.jpg`.
+## Kaggle (free GPU, about 30 h a week; key injected by the proxy for www.kaggle.com)
+The kaggle CLI cannot be used here (it checks the token inside the request body); use the REST runner instead:
+`python3 ~/tools/kaggle_run.py job.py OUT_DIR [--input img.png ...] [--no-gpu]` pushes job.py as a private script
+(T4 GPU, internet on), waits, and downloads every file it wrote to /kaggle/working. Inputs are embedded (keep them small).
+GPU jobs only start on a phone-verified account; if one stays "queued" for more than 10 min, ask the user to check
+Kaggle Settings > Phone verification. Account: takumattyorin.
 ## Workflows
 - Character short: one FLUX reference sheet of the character -> every other shot made with Kontext FROM that reference
   (text-only FLUX drifts in design; Kontext keeps it) -> Wan per shot -> RIFE -> upscale -> concat + narration + captions + BGM.
