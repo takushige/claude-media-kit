@@ -16,7 +16,9 @@ info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_st
 w, h, fps = info["width"], info["height"], info["r_frame_rate"]
 
 torch.set_num_threads(os.cpu_count())
-model = ModelLoader().load_from_file(model_path).eval()
+dev = 'cuda' if torch.cuda.is_available() else 'cpu'   # a GPU (e.g. Kaggle T4) is about 20x faster
+model = ModelLoader().load_from_file(model_path).eval().to(dev)
+if dev == 'cuda': model = model.half()
 scale = model.scale
 out_w = target_w
 out_h = round(h * target_w / w / 2) * 2
@@ -34,8 +36,9 @@ with torch.inference_mode():
         buf = reader.stdout.read(w * h * 3)
         if len(buf) < w * h * 3:
             break
-        x = torch.from_numpy(np.frombuffer(buf, np.uint8).reshape(h, w, 3).copy()).permute(2, 0, 1)[None].float() / 255
-        y = model(x).clamp(0, 1)[0].permute(1, 2, 0).mul(255).round().byte().numpy()
+        x = torch.from_numpy(np.frombuffer(buf, np.uint8).reshape(h, w, 3).copy()).permute(2, 0, 1)[None].to(dev)
+        x = (x.half() if dev == 'cuda' else x.float()) / 255
+        y = model(x).float().clamp(0, 1)[0].permute(1, 2, 0).mul(255).round().byte().cpu().numpy()
         writer.stdin.write(y.tobytes())
         n += 1
 writer.stdin.close(); writer.wait(); reader.wait()

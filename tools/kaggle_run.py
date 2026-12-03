@@ -25,7 +25,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("job"); ap.add_argument("out")
     ap.add_argument("--slug"); ap.add_argument("--input", nargs="*", default=[])
-    ap.add_argument("--no-gpu", action="store_true"); ap.add_argument("--timeout", type=int, default=3600)
+    ap.add_argument("--no-gpu", action="store_true"); ap.add_argument("--machine", default=None, help="NvidiaTeslaT4 (default) or NvidiaTeslaP100"); ap.add_argument("--timeout", type=int, default=3600)
     a = ap.parse_args()
     code = open(a.job, encoding="utf-8").read()
     pre = ["import base64 as _b64"]
@@ -35,7 +35,8 @@ def main():
     slug = a.slug or os.path.splitext(os.path.basename(a.job))[0].replace("_", "-").lower()
     r = call("/kernels/push", {"newTitle": slug, "text": text, "language": "python", "kernelType": "script",
                                "isPrivate": True, "enableGpu": not a.no_gpu, "enableInternet": True,
-                               "datasetDataSources": [], "competitionDataSources": [], "kernelDataSources": [], "categoryIds": []})
+                               "datasetDataSources": [], "competitionDataSources": [], "kernelDataSources": [], "categoryIds": [],
+                               **({"machineShape": a.machine} if a.machine else {})})
     if r.get("error"): sys.exit(f"push failed: {r['error']}")
     user, kslug = r["ref"].strip("/").split("/")[1:3]
     print(f"pushed {r['url']} (version {r.get('versionNumber')})", flush=True)

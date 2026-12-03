@@ -46,7 +46,8 @@ Before delivering, look at frames: `ffmpeg -i out.mp4 -vf "fps=2,scale=200:-1,ti
 The kaggle CLI cannot be used here (it checks the token inside the request body); use the REST runner instead:
 `python3 ~/tools/kaggle_run.py job.py OUT_DIR [--input img.png ...] [--no-gpu]` pushes job.py as a private script
 (T4 GPU, internet on), waits, and downloads every file it wrote to /kaggle/working. Inputs are embedded (keep them small).
-GPU jobs only start on a phone-verified account; if one stays "queued" for more than 10 min, ask the user to check
+GPU jobs only start on a phone-verified account (verified; 2x T4 15 GB). Batch GPU jobs can wait in the queue from 10 min to over an hour,
+max 2 GPU jobs at once (delete stuck ones: POST /api/v1/kernels.KernelsApiService/DeleteKernel {userName, kernelSlug}). If none ever starts, ask the user to check
 Kaggle Settings > Phone verification. Account: takumattyorin.
 ## Workflows
 - Character short: one FLUX reference sheet of the character -> every other shot made with Kontext FROM that reference
