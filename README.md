@@ -4,6 +4,8 @@ Claude Code のスキルと道具をまとめた置き場です。クラウド�
 
 | 中身 | 何をするか |
 |---|---|
+| `skills/seisaku-hearing` | 「〜を作りたい」と言われたら、作る前に詳細をヒアリングし、分からないことは推測で埋めずに聞く。制作指示書にOKをもらってから作る |
+| `CLAUDE-rules.md` | 上のルールを全タブで常に有効にする（`~/.claude/CLAUDE.md` に入る） |
 | `skills/free-ai-media` | 無料のAI画像・動画・画風変換・3D・日本語ナレーション（Hugging Face ZeroGPU + edge-tts）、AI高画質化・コマ補間・無料BGMでの仕上げ |
 | `skills/cloud-blender` | クラウドでBlenderを必要なときに入れて、Pythonで3Dシーンを作ってレンダリング |
 | `tools/upscale.py` | 動画のAI高画質化（Real-ESRGAN、CPU） |
