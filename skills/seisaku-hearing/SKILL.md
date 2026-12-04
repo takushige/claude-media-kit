@@ -27,6 +27,17 @@ know with a guess.** This applies in every language the user writes in; talk to 
    - **コードで描く**: drawn in code without AI (lemo-opuscar styles, illustrations, diagrams).
    - **あとで用意する**: the user will provide it; keep a placeholder until then.
    The user can pick different ways for different materials (e.g. real photos for the product, AI for the background).
+   **Websites, LPs, profiles and posts about a real company, shop or person: offer to research them.** Ask the
+   name (and the URL or area if the name is common), and the user's relation to it (their own business, a client who
+   asked for this, or practice). Then, if they pick research, collect from public sources: the official site, SNS
+   accounts, map listings (address, hours, access), press releases and news, what they sell or do (services, menu,
+   prices), history and numbers they publish, the tone of their own wording, and 2-3 sites of similar businesses as
+   references for structure. Hand back a research sheet (リサーチシート): each fact with its source URL and the date
+   it was published or seen, marked 要確認 where sources disagree, look old, or are missing. The user confirms the
+   sheet before anything goes into the site; what they correct wins. Their logo and photos from the web go into
+   the site only when the user confirms they may use them (own business, or the client's permission); otherwise
+   they are references only. A practice site for a company that is not the user's is never published as if it
+   were that company's own site.
 3. **Ask.** Only what the request leaves open; never ask again what they already said. Use the AskUserQuestion tool
    for choices (up to 4 questions per round, options with a short description of each, the user can always write their
    own answer), and plain questions for free text (names, wording, facts). Essentials first; a second round only for
