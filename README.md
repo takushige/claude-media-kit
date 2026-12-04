@@ -18,4 +18,11 @@ Claude Code のスキルと道具をまとめた置き場です。クラウド�
 git clone --depth 1 https://github.com/takushige/claude-media-kit ~/claude-media-kit && sh ~/claude-media-kit/install.sh
 ```
 
+自分のパソコン（デスクトップアプリのタブ）で使うとき: Windows は Git Bash、Mac はターミナルで次の1行を実行し、Claude のタブを新しく開き直します。
+このキットに加えて、ありきたりなサイトを避けるデザインスキル（taste-skill）とアニメーションのスキル（Emil Kowalski）も入ります。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/takushige/claude-media-kit/main/pc-setup.sh | sh
+```
+
 モデルのライセンス: Real-ESRGAN (BSD-3-Clause), RIFE (MIT)。

@@ -73,8 +73,24 @@ Video / animation / film:
 AI images: subject, style, how many, aspect ratio, whether a character must stay the same across images.
 3D: the object (photo or drawing to start from?), how to show it (turntable, still, scene), background, file formats wanted.
 Web page / UI: purpose and the one action a visitor should take, pages and sections, who provides the text and photos,
-mood and colours, sites they like, where it will be published.
+mood and colours, where it will be published, and 2-3 sites they like (URL or screenshot) with what they like in each.
+Before the brief, propose 2-3 clearly different design directions (see 改善ラウンド step 3) and let the user pick;
+a web page is built with taste-skill (and emil-animate / emil-choreograph for motion). If those skills are not
+installed in this tab, say so before building: the user installs them with `pc-setup.sh` (see the kit's README).
 SNS post: platform, goal, tone, hashtags, posting schedule.
+
+## 改善ラウンド: when the user says it looks generic (ありきたり, 誰でも作れそう, もっと工夫して)
+1. **Look first.** Screenshot it at desktop and phone width and name, concretely, what makes it generic: the
+   template section order, stock motion (fade-up on scroll, marquee, spinning badge), default fonts, equal card grids,
+   copy that could belong to any business. Show the user this list.
+2. **Ask** what they want changed (text, motion, layout, colour, everything) and for references they like, with what
+   they like in each. Ask what is special about the subject (for a shop: what regulars love, the owner's story, the room).
+3. **Propose 2-3 directions** that differ in concept, not just colour. Each: a one-line idea taken from the subject
+   itself, typefaces, colours, layout, and **one signature moment** (the one animation or interaction people will
+   remember), plus what stays. Show the first screen of each as a still when you can. The user picks or mixes.
+4. **Rebuild** in the chosen direction with taste-skill (web) and emil-animate / emil-choreograph (motion). When the
+   direction changes the structure, rebuild instead of patching the old template.
+5. **Deliver** before/after screenshots (desktop and phone) and the list of おまかせ decisions.
 
 ## Don't
 - Don't start making before the brief is OK'd.
