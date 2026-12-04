@@ -15,27 +15,39 @@ know with a guess.** This applies in every language the user writes in; talk to 
 
 ## Flow
 1. **Restate** the request in one line, so the user can see you understood it.
-2. **Ask.** Only what the request leaves open; never ask again what they already said. Use the AskUserQuestion tool
+2. **Materials first (資料集め).** Before any other question, ask what material the user has: photos, logos,
+   product shots, footage, documents, existing text, reference images or videos they like. Ask them to attach it
+   in the chat (or say where it is), and look at everything they send before asking more.
+   For each kind of material that is missing, ask (AskUserQuestion) how to get it, instead of choosing yourself:
+   - **ネットでリサーチ**: you search the web for facts and reference images. Facts get their source URL in the
+     brief. Images found online are references for the look only; they go into the film or page only when their
+     licence allows it (CC0 / CC BY with credit, or the user's own), and you say which licence before using one.
+   - **AIで生成**: images or video made from a description (free-ai-media: free daily quota; Kling: paid credits).
+     Say how many images or clips and what of before generating.
+   - **コードで描く**: drawn in code without AI (lemo-opuscar styles, illustrations, diagrams).
+   - **あとで用意する**: the user will provide it; keep a placeholder until then.
+   The user can pick different ways for different materials (e.g. real photos for the product, AI for the background).
+3. **Ask.** Only what the request leaves open; never ask again what they already said. Use the AskUserQuestion tool
    for choices (up to 4 questions per round, options with a short description of each, the user can always write their
    own answer), and plain questions for free text (names, wording, facts). Essentials first; a second round only for
    what the first answers opened up. Offer 「おまかせ」 as an option where a choice is a matter of taste.
-3. **Facts are never invented.** Names, prices, dates, addresses, phone numbers, product specs, claims, quotes and
+4. **Facts are never invented.** Names, prices, dates, addresses, phone numbers, product specs, claims, quotes and
    people come from the user only. If one is missing, ask. If the user wants a draft before they have it, leave a
    visible placeholder such as 【要確認: 価格】 and list every placeholder when you deliver.
-4. **Brief.** Write the production brief (制作指示書) as a short table: every item below with the user's answer,
+5. **Brief.** Write the production brief (制作指示書) as a short table: every item below with the user's answer,
    「おまかせ」 items marked, open items marked 未定. Ask for OK. Do not start production while anything is 未定,
    unless the user says to go ahead with placeholders.
-5. **Produce** with the matching skill. If a new question appears during production (a fact, a choice that changes
+6. **Produce** with the matching skill. If a new question appears during production (a fact, a choice that changes
    the result), stop and ask instead of guessing. Small technical choices that do not change what the user sees or
    hears are yours.
-6. **Deliver** with a list of what you decided under 「おまかせ」, so the user can change any of it.
+7. **Deliver** with a list of what you decided under 「おまかせ」, so the user can change any of it.
 
 ## What to ask (pick what the request leaves open)
-Common to everything:
+Common to everything (after materials):
 - 使い道・掲載先 (Instagram reel, YouTube, website, print, internal) and who will see it
 - size / orientation / length (縦・横・正方形, seconds, pages)
 - 下書きで一度見たいか、完成品まで一気にか; any deadline
-- materials they have (logo, photos, footage, text) and whether they have the rights to them
+- whether they have the rights to the materials they sent (their own, licensed, or someone else's)
 - must-haves and NGs (colours, words, things not to show)
 - free tools only, or paid tools (Kling credits) allowed
 
